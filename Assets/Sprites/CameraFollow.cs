@@ -3,25 +3,14 @@ using UnityEngine.Events;
 
 public class CameraFollow : MonoBehaviour
 {
-    // Target camera follow
+    //Target camera follow
     [SerializeField] protected Transform target;
     [SerializeField] protected Vector3 offset = new Vector3(0f, 3f, -10f);
-    [SerializeField] protected float smooth_speed = 5f;
+    [SerializeField] protected float smooth_speed = 6f;
     [SerializeField] protected UnityEvent on_target_set;
 
-    protected virtual void LateUpdate()
-    {
-        //Do nothing if no target is assgined
-        if (target == null)
-        }
-            return;
-        }
-        
-        //Move smoothly
-        Vector3 desired_position = target.position + offset;
-        transform.position = Vector3.Lerp(transform.position, desired_postion) smooth_speed * Time.deltaTime);
-    }
-
+    protected Vector3 current_velocity = Vector3.zero;
+    
     public virtual void SetTarget(Transform new_target)
     {
         //Assign new target and fire event
@@ -29,13 +18,22 @@ public class CameraFollow : MonoBehaviour
         on_target_set?.Invoke();
     }
 
-    protected virtual void OnDrawGizmos()
+    protected virtual void LateUpdate()
     {
-        //Draw line from camera to target offset in Scene view
-        if (target != null)
+        //Exit early if no target is assigned
+        if (target == null)
         {
-            Gizmos.color = Color.cyan;
-            Gizmos.DrawLine(transform.position, target.position + offset);
+            return;
         }
+        
+        //Move smoothly
+        Vector3 desired_position = target.position + offset;
+        float smooth_time = smooth_speed > 0f ? 1f / smooth_speed : 0.1f;
+        transform.position = Vector3.SmoothDamp(
+            transform.position,
+            desired_position,
+            ref current_velocity,
+            smooth_time
+        );
     }
 }
