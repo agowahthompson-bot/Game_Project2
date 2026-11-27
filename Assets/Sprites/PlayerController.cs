@@ -13,6 +13,13 @@ public class PlayerController : MonoBehaviour
     private Vector2 velocity = Vector2.zero;
     private bool is_grounded = true;
     
+    //Boundary Limits
+    public bool use_bounds = true;
+    public float min_x = -8f;
+    public float max_x = 8f;
+    public float min_y = -4.5f;
+    public float max_y = 4.5f;
+     
     void Start()
     {
             //Get Components
