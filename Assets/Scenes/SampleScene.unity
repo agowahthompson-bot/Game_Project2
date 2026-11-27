@@ -2839,11 +2839,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SymbolPickup
   point_value: 500
   is_fake: 1
-  fake_penalty_points: 1
+  fake_penalty_points: 500
   clamp_score_at_zero: 1
   fake_penalty_knockback: 4
-  score_text: {fileID: 0}
-  winning_bar: {fileID: 0}
+  score_text: {fileID: 324923509}
+  winning_bar: {fileID: 779033727}
 --- !u!58 &1819554453
 CircleCollider2D:
   m_ObjectHideFlags: 0
