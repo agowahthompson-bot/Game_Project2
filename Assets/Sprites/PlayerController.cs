@@ -36,8 +36,8 @@ public class PlayerController : MonoBehaviour
         if (ani != null)
         {
             // Update Animator parameters
-            ani.SetFloat("Speed", Mathf.Abs(rb.linearVelocity.x));
-            ani.SetBool("IsJumping", !is_grounded);
+            //ani.SetFloat("Speed", Mathf.Abs(rb.linearVelocity.x));
+            //ani.SetBool("IsJumping", !is_grounded);
 
             // Ducking input (Down Arrow or S)
             bool isDucking = Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S);
