@@ -4,39 +4,60 @@ using TMPro;
 public class SymbolPickup : MonoBehaviour
 {
     // Pickup Settings
-    public int point_value = 1;
+    public int point_value = 1000;
     public bool is_fake = false;
-    public int fake_penalty_points = 1;
+    public int fake_penalty_points = 500;
     public bool clamp_score_at_zero = true;
     public float fake_penalty_knockback = 4f;
     public TMP_Text score_text;
     public GameObject winning_bar;
 
+    // Audio & Win Settings
+    public AudioSource sfx_source;
+    public AudioClip start_sound;
+    public AudioClip good_coin_sound;
+    public AudioClip fake_coin_sound;
+    public AudioClip win_sound;
+    public int win_score_target = 5000;
+
     private static int collected_count = 0;
+    private static bool has_started_audio = false;
+    private static bool has_won = false;
 
     private void Awake()
     {
         collected_count = 0;
+        has_started_audio = false;
+        has_won = false;
     }
 
     private void Start()
     {
         EnsureScoreUIVisible();
         UpdateScoreUI();
+    
+        // Play the intro/usher sound once when the game starts
+        if (!has_started_audio && sfx_source != null && start_sound != null)
+        {
+            has_started_audio = true;
+            sfx_source.PlayOneShot(start_sound);
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        //Make sure the object that entered the trigger is the Player.
         if (!other.CompareTag("Player") && other.GetComponent<PlayerController>() == null)
             return;
 
-        //Check if this coin is a fake decoy.
         if (is_fake)
         {
             Debug.Log("Picked up a fake symbol: " + gameObject.name);
 
-            //Reduce score on fake coin pickup.
+            if (sfx_source != null && fake_coin_sound != null)
+            {
+                sfx_source.PlayOneShot(fake_coin_sound);
+            }
+
             collected_count -= fake_penalty_points;
             if (clamp_score_at_zero && collected_count < 0)
             {
@@ -44,24 +65,35 @@ public class SymbolPickup : MonoBehaviour
             }
             UpdateScoreUI();
 
-            //Push the player downward slightly as a penalty.
             Rigidbody2D player_rb = other.GetComponent<Rigidbody2D>();
             if (player_rb != null)
             {
                 player_rb.linearVelocity = new Vector2(player_rb.linearVelocity.x, -fake_penalty_knockback);
             }
 
-            //Hide the fake coin.
             gameObject.SetActive(false);
             return;
         }
 
-        //Add to the total collected symbol count.
+        //Good coin collected
         collected_count += point_value;
         Debug.Log("Collected " + gameObject.name + "! Total: " + collected_count);
         UpdateScoreUI();
         
-        //Hide the collected coin.
+        // Play win sound if target score is reached, otherwise play good coin sound
+        if (!has_won && collected_count >= win_score_target)
+        {
+            has_won = true;
+            if (sfx_source != null && win_sound != null)
+            {
+                sfx_source.PlayOneShot(win_sound);
+            }
+        }
+        else if (sfx_source != null && good_coin_sound != null)
+        {
+            sfx_source.PlayOneShot(good_coin_sound);
+        }
+        
         gameObject.SetActive(false);   
     }
         
