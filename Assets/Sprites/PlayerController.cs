@@ -19,6 +19,12 @@ public class PlayerController : MonoBehaviour
     public float max_x = 8f;
     public float min_y = -4.5f;
     public float max_y = 4.5f;
+
+    //Jump Audio
+    public AudioSource jump_audio_source;
+    public AudioClip jump_sound;
+    public float jump_sound_cooldown = 0.15f;
+    private float last_jump_sound_time = -999f;
      
     void Start()
     {
@@ -42,10 +48,6 @@ public class PlayerController : MonoBehaviour
         // Animator
         if (ani != null)
         {
-            // Update Animator parameters
-            //ani.SetFloat("Speed", Mathf.Abs(rb.linearVelocity.x));
-            //ani.SetBool("IsJumping", !is_grounded);
-
             // Ducking input (Down Arrow or S)
             bool isDucking = Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S);
             ani.SetBool("IsDucking", isDucking);
@@ -64,19 +66,40 @@ public class PlayerController : MonoBehaviour
         velocity = direction * moveSpeed;
 
         //Move Horizontal
+        if (rb != null)
+        {
         rb.linearVelocity = new Vector2(velocity.x, rb.linearVelocity.y);
         }
+    }
 
         private void OnCollisionEnter2D(Collision2D collision)
         {
             string obj_name = collision.gameObject.name.ToLower();
 
-            // Automatic bounce when landing on a floor or platform from above
-        if ((obj_name.Contains("floor") || obj_name.Contains("platform")) && collision.relativeVelocity.y >= 0f)
+        // Automatic bounce ONLY when landing on a platform from above
+        if (obj_name.Contains("platform") && collision.relativeVelocity.y >= 0f)
         {
-            Debug.Log("Bouncing! Applying jumpforce: " + jumpforce);
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpforce);
+            Debug.Log("Bouncing on platform! Applying jumpforce: " + jumpforce);
+            if (rb != null)
+            {
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpforce);
+            }
             is_grounded = false;
+
+            TryPlayJumpSound();
         }
+    }
+
+    private void TryPlayJumpSound()
+    {
+        if (jump_audio_source == null || jump_sound == null)
+            return;
+
+        if (Time.time - last_jump_sound_time < jump_sound_cooldown)
+            return;
+
+        last_jump_sound_time = Time.time;
+        jump_audio_source.Stop();
+        jump_audio_source.PlayOneShot(jump_sound);
     }
 }
