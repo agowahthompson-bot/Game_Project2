@@ -29,7 +29,6 @@ public class SymbolPickup : MonoBehaviour
 
     private void Awake()
     {
-        collected_count = 0;
         has_started_audio = false;
         has_won = false;
     }
