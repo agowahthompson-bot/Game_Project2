@@ -2730,7 +2730,8 @@ MonoBehaviour:
   good_coin_sound: {fileID: 8300000, guid: 1e754b56db15f4c008ea9eecea15c37d, type: 3}
   fake_coin_sound: {fileID: 8300000, guid: 8befa38a71c294ab1965d6b4bfea8723, type: 3}
   win_sound: {fileID: 8300000, guid: 11026266076d145db822f6795b903299, type: 3}
-  win_score_target: 5000
+  win_score_target: 8000
+  load_delay: 1.5
 --- !u!58 &1713267432
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -2977,7 +2978,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SymbolPickup
   point_value: 500
   is_fake: 1
-  fake_penalty_points: 500
+  fake_penalty_points: 1000
   clamp_score_at_zero: 1
   fake_penalty_knockback: 4
   score_text: {fileID: 324923509}
@@ -2987,7 +2988,8 @@ MonoBehaviour:
   good_coin_sound: {fileID: 0}
   fake_coin_sound: {fileID: 8300000, guid: 8befa38a71c294ab1965d6b4bfea8723, type: 3}
   win_sound: {fileID: 0}
-  win_score_target: 5000
+  win_score_target: 8000
+  load_delay: 1.5
 --- !u!58 &1819554453
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -3055,11 +3057,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlatformSpawner
   spawn_prefab: {fileID: 6171036043118267821, guid: 472565707b6a24c10be470e43a7429b7, type: 3}
   spawn_points: []
-  spawn_interval: 1.5
-  max_spawn_count: 3
-  spawn_radius: 3
-  spawn_y_offset: 1.5
-  destroy_after: 3.5
+  spawn_interval: 1
+  max_spawn_count: 6
+  spawn_radius: 4
+  spawn_y_offset: 2
+  destroy_after: 2.5
 --- !u!4 &1841573146
 Transform:
   m_ObjectHideFlags: 0
@@ -3229,7 +3231,8 @@ MonoBehaviour:
   good_coin_sound: {fileID: 8300000, guid: 1e754b56db15f4c008ea9eecea15c37d, type: 3}
   fake_coin_sound: {fileID: 8300000, guid: 8befa38a71c294ab1965d6b4bfea8723, type: 3}
   win_sound: {fileID: 8300000, guid: 11026266076d145db822f6795b903299, type: 3}
-  win_score_target: 5000
+  win_score_target: 8000
+  load_delay: 1.5
 --- !u!1 &1966988751
 GameObject:
   m_ObjectHideFlags: 0
@@ -3439,7 +3442,8 @@ MonoBehaviour:
   good_coin_sound: {fileID: 8300000, guid: 1e754b56db15f4c008ea9eecea15c37d, type: 3}
   fake_coin_sound: {fileID: 8300000, guid: 8befa38a71c294ab1965d6b4bfea8723, type: 3}
   win_sound: {fileID: 8300000, guid: 11026266076d145db822f6795b903299, type: 3}
-  win_score_target: 5000
+  win_score_target: 8000
+  load_delay: 1.5
 --- !u!58 &1975003793
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -3594,7 +3598,8 @@ MonoBehaviour:
   good_coin_sound: {fileID: 8300000, guid: 1e754b56db15f4c008ea9eecea15c37d, type: 3}
   fake_coin_sound: {fileID: 8300000, guid: 8befa38a71c294ab1965d6b4bfea8723, type: 3}
   win_sound: {fileID: 8300000, guid: 11026266076d145db822f6795b903299, type: 3}
-  win_score_target: 5000
+  win_score_target: 8000
+  load_delay: 1.5
 --- !u!58 &2018960240
 CircleCollider2D:
   m_ObjectHideFlags: 0

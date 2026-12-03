@@ -64,8 +64,18 @@ private void SpawnObject()
     //Destroy the spawned object after a set time if enabled.
     if (destroy_after > 0f)
     {
-        Destroy(new_object, destroy_after);
+        StartCoroutine(DestroyAndFreeSlot(new_object, destroy_after));
     }
+}
+
+private System.Collections.IEnumerator DestroyAndFreeSlot(GameObject obj, float delay)
+{
+    yield return new WaitForSeconds(delay);
+    if (obj != null)
+    {
+        Destroy(obj);
+    }
+    current_spawn_count = Mathf.Max(0, current_spawn_count - 1);
 }
 
 private void OnDrawGizmos()

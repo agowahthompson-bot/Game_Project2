@@ -1,4 +1,6 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using TMPro;
 
 public class SymbolPickup : MonoBehaviour
@@ -19,6 +21,7 @@ public class SymbolPickup : MonoBehaviour
     public AudioClip fake_coin_sound;
     public AudioClip win_sound;
     public int win_score_target = 5000;
+    public float load_delay = 1.5f;
 
     private static int collected_count = 0;
     private static bool has_started_audio = false;
@@ -35,7 +38,7 @@ public class SymbolPickup : MonoBehaviour
     {
         EnsureScoreUIVisible();
         UpdateScoreUI();
-    
+
         // Play the intro/usher sound once when the game starts
         if (!has_started_audio && sfx_source != null && start_sound != null)
         {
@@ -75,30 +78,50 @@ public class SymbolPickup : MonoBehaviour
             return;
         }
 
-        //Good coin collected
+        // Good coin collected
         collected_count += point_value;
         Debug.Log("Collected " + gameObject.name + "! Total: " + collected_count);
         UpdateScoreUI();
-        
+
         // Play win sound if target score is reached, otherwise play good coin sound
         if (!has_won && collected_count >= win_score_target)
         {
             has_won = true;
+            Debug.Log("Win reached, loading LevelTwo...");
+
             if (sfx_source != null && win_sound != null)
             {
                 sfx_source.PlayOneShot(win_sound);
+            }
+
+            LevelTransition transition = FindFirstObjectByType<LevelTransition>();
+            if (transition != null)
+            {
+                transition.TriggerLevelTransition();
+            }
+            else
+            {
+                StartCoroutine(LoadLevelAfterDelay());
             }
         }
         else if (sfx_source != null && good_coin_sound != null)
         {
             sfx_source.PlayOneShot(good_coin_sound);
         }
-        
-        gameObject.SetActive(false);   
+
+        gameObject.SetActive(false);
     }
-        
+
+    private IEnumerator LoadLevelAfterDelay()
+    {
+        Debug.Log("LoadLevelAfterDelay started. Waiting " + load_delay + "s...");
+        yield return new WaitForSecondsRealtime(load_delay);
+        Debug.Log("Calling SceneManager.LoadScene(\"LevelTwo\") now.");
+        SceneManager.LoadScene("LevelTwo");
+    }
+
     private void EnsureScoreUIVisible()
-    {    
+    {
         if (winning_bar != null && !winning_bar.activeSelf)
         {
             winning_bar.SetActive(true);
