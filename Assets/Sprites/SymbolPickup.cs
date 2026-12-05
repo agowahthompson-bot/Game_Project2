@@ -29,6 +29,11 @@ public class SymbolPickup : MonoBehaviour
 
     private void Awake()
     {
+        if (SceneManager.GetActiveScene().name == "LevelOne")
+        {
+            collected_count = 0;
+        }
+
         has_started_audio = false;
         has_won = false;
     }
